@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revolution Cloth Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #ffffff;
+      --accent: #4ade80;
+      --accent2: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      padding-top: 90px;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* mobile nav */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: var(--text);
+    }
+
+    @media (max-width: 800px) {
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      nav.active ul {
+        display: flex;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        flex-direction: column;
+        background: #111;
+        padding: 20px;
+        border-radius: 10px;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      animation: fadeIn 1.2s ease forwards;
+      height: 100vh;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-text p { font-size: 1.2rem; max-width: 500px; opacity: 0.8; }
+    .hero-text button {
+      margin-top: 30px;
+      padding: 14px 28px;
+      background: var(--accent);
+      border: none;
+      color: black;
+      font-weight: 700;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .hero-text button:hover { background: var(--accent2); }
+
+    .hero-img {
+      width: 45%;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-img { width: 100%; }
+    }
+
+    /* Catalog Preview */
+    .catalog-section {
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .catalog-items {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .item {
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+    .item:hover {
+      transform: translateY(-5px);
+      background: #151515;
+    }
+    .item img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 20px;
+      text-align: center;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+  @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Revolution Cloth</h2>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#catalog">Catalog</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" onclick="toggleNav()">
+    <div></div><div></div><div></div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>One Cloth Can<br>Start a Movement</h1>
+    <p>We aren’t just selling fabric. We’re introducing the first piece in a new era of meaningful clothing — wearable messages that inspire change and empower communities.</p>
+    <button>Explore the Cloth</button>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="Cloth Hero Image">
+  </div>
+</section>
+
+<section class="catalog-section" id="catalog">
+  <h2>Our First Release</h2>
+  <p>A single piece. A massive vision. This is where it begins.</p>
+
+  <div class="catalog-items">
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c" alt="Cloth Item">
+      <h3>Genesis Cloth</h3>
+      <p>The very first garment of the movement. High‑quality, minimal, symbolic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="catalog-section" id="about">
+  <h2>About the Vision</h2>
+  <p>Revolution Cloth was founded on one idea: small beginnings lead to global change. This first cloth is the seed of something bigger — a future where clothing carries purpose and meaning.</p>
+</section>
+
+<footer>
+  © 2025 Revolution Cloth. All Rights Reserved.
+</footer>
+
+<script>
+  function toggleNav() {
+    document.querySelector('nav').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
